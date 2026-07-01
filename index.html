@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Zest & Thyme — Cooking Made Beautifully Simple</title>
+<meta name="description" content="Zest & Thyme is a home for honest, joyful recipes — breakfasts, dinners, bakes and plant-based dishes made simple." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* =========================================================
+   ZEST & THYME — GLOBAL STYLESHEET (single-file build)
+   ========================================================= */
+
+:root {
+  --color-primary: #2A4736;
+  --color-primary-dark: #1D3226;
+  --color-primary-light: #3F6350;
+  --color-bg: #FAF7F2;
+  --color-surface: #FFFFFF;
+  --color-accent: #D37556;
+  --color-accent-dark: #B85F42;
+  --color-accent-light: #F0C4A6;
+  --color-text: #2B2B2B;
+  --color-text-muted: #6B6B60;
+  --color-border: #E4DDD0;
+  --color-gold: #C9A15A;
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+
+  --fs-xs: 0.8rem;
+  --fs-sm: 0.9rem;
+  --fs-base: 1rem;
+  --fs-md: 1.15rem;
+  --fs-lg: 1.4rem;
+  --fs-xl: 2rem;
+  --fs-2xl: 2.8rem;
+  --fs-3xl: 3.8rem;
+
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.85rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6.5rem;
+
+  --max-width: 1200px;
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 0.2s var(--ease-out);
+  --transition-mid: 0.4s var(--ease-out);
+  --transition-slow: 0.7s var(--ease-out);
+
+  --shadow-sm: 0 2px 8px rgba(43, 43, 43, 0.06);
+  --shadow-md: 0 10px 30px rgba(42, 71, 54, 0.12);
+  --shadow-lg: 0 22px 50px rgba(42, 71, 54, 0.18);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; margin: 0; padding: 0; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--color-primary);
+  margin: 0 0 var(--space-sm);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+p { margin: 0 0 var(--space-md); color: var(--color-text); }
+button { font-family: inherit; cursor: pointer; }
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Page Routing ---------- */
+.page { display: none; }
+.page.active { display: block; animation: page-in 0.35s var(--ease-out); }
+
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Layout Helpers ---------- */
+.container { width: 100%; max-width: var(--max-width); margin-inline: auto; padding-inline: var(--space-md); }
+.section { padding-block: var(--space-2xl); }
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent-dark);
+  font-weight: 600;
+  margin-bottom: var(--space-xs);
+}
+
+.section-label::before {
+  content: "";
+  width: 22px;
+  height: 1.5px;
+  background: var(--color-accent);
+}
+
+.section-heading { display: flex; flex-direction: column; gap: var(--space-xs); margin-bottom: var(--space-xl); }
+.section-heading .lede { max-width: 46ch; color: var(--color-text-muted); font-size: var(--fs-md); }
+.text-center { text-align: center; align-items: center; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
+  padding: 0.9rem 1.9rem; border-radius: var(--radius-pill); font-weight: 600; font-size: var(--fs-sm);
+  border: 1.5px solid transparent;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn-primary { background-color: var(--color-accent); color: var(--color-surface); box-shadow: var(--shadow-sm); }
+.btn-primary:hover { background-color: var(--color-accent-dark); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+.btn-outline { background-color: transparent; color: var(--color-primary); border-color: var(--color-primary); }
+.btn-outline:hover { background-color: var(--color-primary); color: var(--color-bg); transform: translateY(-2px); }
+
+.btn-light { background-color: var(--color-bg); color: var(--color-primary); }
+.btn-light:hover { background-color: var(--color-surface); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+/* ---------- Navbar ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background-color: rgba(250, 247, 242, 0.88);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.navbar { display: flex; align-items: center; justify-content: space-between; padding-block: var(--space-sm); position: relative; }
+
+.logo {
+  display: flex; align-items: center; gap: 0.55rem;
+  font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 700;
+  color: var(--color-primary); z-index: 110; cursor: pointer; border: none; background: transparent;
+}
+
+.logo svg { width: 30px; height: 30px; flex-shrink: 0; }
+.logo .amp { color: var(--color-accent); font-style: italic; }
+
+.nav-links { display: flex; align-items: center; gap: var(--space-lg); }
+.nav-links a { position: relative; font-size: var(--fs-sm); font-weight: 500; color: var(--color-text); padding-block: 0.3rem; cursor: pointer; }
+
+.nav-links a::after {
+  content: ""; position: absolute; left: 0; bottom: -2px; width: 0%; height: 2px;
+  background-color: var(--color-accent); transition: width var(--transition-fast);
+}
+
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+.nav-links a.active { color: var(--color-primary); font-weight: 700; }
+
+.nav-cta { display: flex; align-items: center; gap: var(--space-md); }
+
+.nav-toggle {
+  display: none; flex-direction: column; justify-content: center; gap: 5px;
+  width: 42px; height: 42px; background: transparent; border: none; z-index: 110;
+}
+
+.nav-toggle span {
+  display: block; width: 24px; height: 2px; background-color: var(--color-primary);
+  transition: transform var(--transition-fast), opacity var(--transition-fast); margin-inline: auto;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+@media (max-width: 860px) {
+  .nav-toggle { display: flex; }
+
+  .nav-links {
+    position: fixed; inset: 0 0 0 0; flex-direction: column; justify-content: center; align-items: center;
+    gap: var(--space-lg); background-color: var(--color-primary);
+    transform: translateY(-100%); opacity: 0; visibility: hidden;
+    transition: transform var(--transition-mid), opacity var(--transition-mid), visibility var(--transition-mid);
+  }
+
+  .nav-links.open { transform: translateY(0); opacity: 1; visibility: visible; }
+  .nav-links a { color: var(--color-bg); font-size: var(--fs-lg); font-family: var(--font-display); }
+  .nav-links a::after { background-color: var(--color-accent-light); }
+  .nav-links a.active { color: var(--color-accent-light); }
+  .nav-cta { display: none; }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; overflow: hidden; padding-block: var(--space-2xl) var(--space-xl);
+  background: radial-gradient(circle at 85% 10%, rgba(211, 117, 86, 0.14), transparent 45%),
+    radial-gradient(circle at 5% 90%, rgba(42, 71, 54, 0.1), transparent 40%);
+}
+
+.hero-inner { display: grid; gap: var(--space-lg); max-width: 780px; }
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: var(--space-xs); align-self: flex-start;
+  padding: 0.4rem 0.9rem; border-radius: var(--radius-pill); background-color: var(--color-surface);
+  border: 1px solid var(--color-border); font-size: var(--fs-xs); letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--color-primary); font-weight: 600; width: fit-content;
+}
+
+.hero-eyebrow span { color: var(--color-accent); }
+.hero h1 { font-size: clamp(2.4rem, 5.6vw, var(--fs-3xl)); max-width: 15ch; }
+.hero h1 em { color: var(--color-accent); font-style: italic; }
+
+.hero .zest-underline {
+  display: block; width: min(320px, 60%); height: 26px; margin-top: -6px;
+  margin-bottom: var(--space-xs); color: var(--color-accent);
+}
+
+.hero .zest-underline path { stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw-zest 1.4s var(--ease-out) 0.3s forwards; }
+@keyframes draw-zest { to { stroke-dashoffset: 0; } }
+
+.hero-subtitle { font-size: var(--fs-md); color: var(--color-text-muted); max-width: 52ch; }
+.hero-actions { display: flex; align-items: center; gap: var(--space-md); flex-wrap: wrap; }
+.hero-stats { display: flex; gap: var(--space-xl); margin-top: var(--space-md); flex-wrap: wrap; }
+.hero-stat strong { display: block; font-family: var(--font-display); font-size: var(--fs-xl); color: var(--color-primary); }
+.hero-stat span { font-size: var(--fs-xs); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* ---------- Recipe Cards ---------- */
+.recipe-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-lg); }
+
+.recipe-card {
+  background-color: var(--color-surface); border-radius: var(--radius-md); overflow: hidden;
+  border: 1px solid var(--color-border); box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-mid), box-shadow var(--transition-mid);
+  display: flex; flex-direction: column;
+}
+
+.recipe-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+
+.recipe-media {
+  position: relative; aspect-ratio: 4 / 3; overflow: hidden;
+  background: linear-gradient(135deg, var(--card-color-a, #E7CBAE), var(--card-color-b, #D9A679));
+}
+
+.recipe-media svg { width: 100%; height: 100%; transition: transform var(--transition-slow); }
+.recipe-card:hover .recipe-media svg { transform: scale(1.08) rotate(1deg); }
+
+.badge {
+  position: absolute; top: 14px; left: 14px; background-color: rgba(250, 247, 242, 0.92);
+  color: var(--color-primary); font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.04em;
+  text-transform: uppercase; padding: 0.35rem 0.8rem; border-radius: var(--radius-pill); backdrop-filter: blur(4px);
+}
+
+.recipe-body { padding: var(--space-md); display: flex; flex-direction: column; gap: var(--space-xs); flex: 1; }
+.recipe-body h3 { font-size: var(--fs-lg); margin-bottom: 0.2rem; }
+.recipe-desc { color: var(--color-text-muted); font-size: var(--fs-sm); margin-bottom: var(--space-sm); flex: 1; }
+
+.recipe-meta {
+  display: flex; align-items: center; gap: var(--space-md); padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-border); font-size: var(--fs-xs); color: var(--color-text-muted);
+}
+
+.recipe-meta .meta-item { display: flex; align-items: center; gap: 0.35rem; }
+.recipe-meta svg { width: 15px; height: 15px; color: var(--color-accent-dark); flex-shrink: 0; }
+
+.difficulty { font-weight: 700; }
+.difficulty.easy { color: var(--color-primary); }
+.difficulty.intermediate { color: var(--color-accent-dark); }
+.difficulty.advanced { color: #A63D3D; }
+
+/* ---------- Newsletter ---------- */
+.newsletter {
+  background-color: var(--color-primary); color: var(--color-bg); border-radius: var(--radius-lg);
+  padding: var(--space-xl); position: relative; overflow: hidden;
+  display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: var(--space-lg);
+}
+
+.newsletter::before {
+  content: ""; position: absolute; width: 340px; height: 340px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(211, 117, 86, 0.35), transparent 70%); top: -140px; right: -100px;
+}
+
+.newsletter h2 { color: var(--color-bg); font-size: var(--fs-2xl); max-width: 12ch; }
+.newsletter p { color: rgba(250, 247, 242, 0.78); max-width: 42ch; }
+.newsletter-form { display: flex; gap: var(--space-xs); position: relative; z-index: 1; }
+
+.newsletter-form input {
+  flex: 1; min-width: 0; padding: 0.95rem 1.2rem; border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(250, 247, 242, 0.25); background-color: rgba(250, 247, 242, 0.08);
+  color: var(--color-bg); font-size: var(--fs-sm);
+}
+
+.newsletter-form input::placeholder { color: rgba(250, 247, 242, 0.55); }
+.newsletter-form input:focus { outline: none; border-color: var(--color-accent); background-color: rgba(250, 247, 242, 0.14); }
+.newsletter-note { font-size: var(--fs-xs); color: rgba(250, 247, 242, 0.6); margin-top: var(--space-xs); margin-bottom: 0; }
+
+/* ---------- Footer ---------- */
+.site-footer { background-color: var(--color-primary-dark); color: rgba(250, 247, 242, 0.75); padding-block: var(--space-xl) var(--space-md); margin-top: var(--space-2xl); }
+
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: var(--space-lg); padding-bottom: var(--space-lg); border-bottom: 1px solid rgba(250, 247, 242, 0.12); }
+
+.footer-brand .logo { color: var(--color-bg); margin-bottom: var(--space-sm); }
+.footer-brand p { color: rgba(250, 247, 242, 0.6); font-size: var(--fs-sm); max-width: 32ch; }
+
+.footer-col h4 { color: var(--color-bg); font-family: var(--font-body); font-size: var(--fs-sm); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: var(--space-sm); }
+.footer-col ul { display: flex; flex-direction: column; gap: var(--space-xs); }
+.footer-col a { font-size: var(--fs-sm); color: rgba(250, 247, 242, 0.68); transition: color var(--transition-fast); cursor: pointer; }
+.footer-col a:hover { color: var(--color-accent-light); }
+
+.footer-social { display: flex; gap: var(--space-sm); }
+.footer-social a { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(250, 247, 242, 0.25); transition: background-color var(--transition-fast), border-color var(--transition-fast); }
+.footer-social a:hover { background-color: var(--color-accent); border-color: var(--color-accent); }
+.footer-social svg { width: 16px; height: 16px; }
+
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-xs); padding-top: var(--space-md); font-size: var(--fs-xs); color: rgba(250, 247, 242, 0.5); }
+
+/* ---------- Page Header ---------- */
+.page-header { padding-block: var(--space-2xl) var(--space-xl); text-align: center; position: relative; }
+.page-header h1 { font-size: clamp(2.2rem, 5vw, var(--fs-3xl)); }
+.page-header .lede { max-width: 54ch; margin-inline: auto; color: var(--color-text-muted); font-size: var(--fs-md); }
+
+/* ---------- About Page ---------- */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2xl); align-items: center; }
+.split-text .signature { font-family: var(--font-display); font-style: italic; font-size: var(--fs-lg); color: var(--color-accent-dark); margin-top: var(--space-md); }
+
+.split-image {
+  position: relative; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4 / 5;
+  background: linear-gradient(160deg, #E9D3B4 0%, #D9A679 45%, #B9764D 100%); box-shadow: var(--shadow-lg);
+}
+
+.split-image svg { width: 100%; height: 100%; }
+.split-image .frame-tag {
+  position: absolute; bottom: 20px; left: 20px; background-color: rgba(250, 247, 242, 0.92);
+  padding: 0.6rem 1rem; border-radius: var(--radius-sm); font-size: var(--fs-xs); color: var(--color-primary); font-weight: 600;
+}
+
+.values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-lg); margin-top: var(--space-xl); }
+
+.value-card {
+  background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md);
+  padding: var(--space-lg); transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.value-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+
+.value-icon {
+  width: 52px; height: 52px; border-radius: 50%; background-color: var(--color-bg);
+  display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-md);
+}
+
+.value-icon svg { width: 26px; height: 26px; color: var(--color-accent-dark); }
+.value-card h3 { font-size: var(--fs-lg); }
+.value-card p { color: var(--color-text-muted); font-size: var(--fs-sm); margin-bottom: 0; }
+
+/* ---------- Recipes Page: Filters ---------- */
+.filter-row { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-xl); }
+
+.filter-btn {
+  background-color: var(--color-surface); border: 1.5px solid var(--color-border); color: var(--color-text);
+  padding: 0.65rem 1.4rem; border-radius: var(--radius-pill); font-size: var(--fs-sm); font-weight: 600; transition: all var(--transition-fast);
+}
+
+.filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent-dark); }
+.filter-btn.active { background-color: var(--color-primary); border-color: var(--color-primary); color: var(--color-bg); }
+
+.recipe-grid.filterable { grid-template-columns: repeat(3, 1fr); }
+
+.recipe-card.hide { animation: card-out var(--transition-mid) forwards; pointer-events: none; }
+.recipe-card.show { animation: card-in var(--transition-mid) forwards; }
+
+@keyframes card-out { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(0.92); } }
+@keyframes card-in { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+
+.no-results { display: none; text-align: center; padding: var(--space-xl) 0; color: var(--color-text-muted); grid-column: 1 / -1; }
+.no-results.visible { display: block; }
+
+/* ---------- Contact Page ---------- */
+.contact-layout { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: var(--space-2xl); align-items: start; }
+.contact-info { display: flex; flex-direction: column; gap: var(--space-md); }
+
+.contact-info-card {
+  background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md);
+  padding: var(--space-md); display: flex; gap: var(--space-md); align-items: flex-start;
+}
+
+.contact-info-card .icon {
+  width: 44px; height: 44px; border-radius: 50%; background-color: var(--color-bg);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+
+.contact-info-card svg { width: 20px; height: 20px; color: var(--color-accent-dark); }
+.contact-info-card h4 { color: var(--color-primary); font-family: var(--font-body); font-size: var(--fs-sm); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.2rem; }
+.contact-info-card p { margin-bottom: 0; font-size: var(--fs-sm); color: var(--color-text-muted); }
+
+.form-card { background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-xl); box-shadow: var(--shadow-sm); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: var(--space-md); }
+.form-group label { font-size: var(--fs-sm); font-weight: 600; color: var(--color-primary); }
+
+.form-group input, .form-group textarea {
+  width: 100%; padding: 0.85rem 1rem; border-radius: var(--radius-sm); border: 1.5px solid var(--color-border);
+  background-color: var(--color-bg); font-family: inherit; font-size: var(--fs-sm); color: var(--color-text);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 4px rgba(211, 117, 86, 0.14); }
+.form-group textarea { resize: vertical; min-height: 150px; }
+
+.form-status {
+  margin-top: var(--space-md); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-sm);
+  background-color: rgba(42, 71, 54, 0.08); color: var(--color-primary); font-size: var(--fs-sm); font-weight: 600;
+  display: none; align-items: center; gap: var(--space-xs);
+}
+
+.form-status.visible { display: flex; animation: card-in var(--transition-mid) forwards; }
+.form-status svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .recipe-grid, .recipe-grid.filterable { grid-template-columns: repeat(2, 1fr); }
+  .split, .contact-layout { grid-template-columns: 1fr; }
+  .split-image { order: -1; aspect-ratio: 16 / 9; }
+  .newsletter { grid-template-columns: 1fr; }
+  .values-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 640px) {
+  :root { --space-2xl: 4rem; --space-xl: 2.75rem; }
+  .recipe-grid, .recipe-grid.filterable { grid-template-columns: 1fr; }
+  .hero-stats { gap: var(--space-lg); }
+  .values-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .newsletter-form { flex-direction: column; }
+  .newsletter-form .btn { width: 100%; }
+  .form-card { padding: var(--space-lg); }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container navbar">
+    <button class="logo" data-page="home" type="button">
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M16 3C10 3 6 8 6 14c0 7 5 12 10 15 5-3 10-8 10-15 0-6-4-11-10-11Z" fill="#2A4736"/>
+        <path d="M16 8c-2.5 0-4.5 2.3-4.5 6 0 3.4 2 6.4 4.5 8 2.5-1.6 4.5-4.6 4.5-8 0-3.7-2-6-4.5-6Z" fill="#D37556"/>
+      </svg>
+      Zest <span class="amp">&amp;</span> Thyme
+    </button>
+
+    <nav>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" data-page="home" class="active">Home</a></li>
+        <li><a href="#recipes" data-page="recipes">Recipes</a></li>
+        <li><a href="#about" data-page="about">About</a></li>
+        <li><a href="#contact" data-page="contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-cta">
+      <a href="#recipes" data-page="recipes" class="btn btn-outline">Browse Recipes</a>
+    </div>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= HOME ================= -->
+  <section class="page active" id="page-home">
+
+    <section class="hero">
+      <div class="container hero-inner">
+        <span class="hero-eyebrow">🌿 A Kitchen Journal for <span>Real Life</span></span>
+        <h1>Cooking Made <em>Beautifully</em> Simple</h1>
+        <svg class="zest-underline" viewBox="0 0 320 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M3 18C40 4 80 4 110 16C140 28 180 4 210 12C240 20 280 4 317 14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <p class="hero-subtitle">Unfussy recipes, seasonal ingredients, and step-by-step confidence for cooks of every level. No jargon, no 40-step techniques — just food worth making again.</p>
+        <div class="hero-actions">
+          <a href="#recipes" data-page="recipes" class="btn btn-primary">Browse Recipes</a>
+          <a href="#about" data-page="about" class="btn btn-outline">Our Story</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>180+</strong><span>Tested Recipes</span></div>
+          <div class="hero-stat"><strong>4.9★</strong><span>Average Rating</span></div>
+          <div class="hero-stat"><strong>25 min</strong><span>Avg. Prep Time</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-label">Reader Favorites</span>
+          <h2>This Week's Featured Recipes</h2>
+          <p class="lede">A hand-picked trio from the archive — one for slow mornings, one for the dinner table, and one fresh from the oven.</p>
+        </div>
+
+        <div class="recipe-grid">
+
+          <article class="recipe-card">
+            <div class="recipe-media" style="--card-color-a:#F3D9A4; --card-color-b:#E3A94F;">
+              <span class="badge">Breakfast</span>
+              <svg viewBox="0 0 300 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a golden turmeric breakfast bowl">
+                <ellipse cx="150" cy="150" rx="105" ry="42" fill="#FAF7F2" opacity="0.55"/>
+                <circle cx="150" cy="118" r="78" fill="#FAF7F2"/>
+                <circle cx="150" cy="118" r="64" fill="#E8B15C"/>
+                <circle cx="120" cy="98" r="16" fill="#C97B3D"/>
+                <circle cx="168" cy="90" r="11" fill="#F2D18B"/>
+                <circle cx="178" cy="128" r="13" fill="#7E9B6E"/>
+                <circle cx="128" cy="140" r="9" fill="#A63D3D"/>
+                <circle cx="150" cy="118" r="64" fill="none" stroke="#B85F42" stroke-width="2" opacity="0.3"/>
+              </svg>
+            </div>
+            <div class="recipe-body">
+              <h3>Golden Turmeric Breakfast Bowl</h3>
+              <p class="recipe-desc">Creamy coconut oats layered with roasted turmeric squash, toasted seeds, and a drizzle of maple to start the day slow.</p>
+              <div class="recipe-meta">
+                <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>15 min</span>
+                <span class="meta-item difficulty easy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M4 6h10M4 18h6"/></svg>Easy</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="recipe-card">
+            <div class="recipe-media" style="--card-color-a:#E4C6A0; --card-color-b:#B9764D;">
+              <span class="badge">Dinner</span>
+              <svg viewBox="0 0 300 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of herb-crusted roast chicken">
+                <ellipse cx="150" cy="160" rx="110" ry="38" fill="#FAF7F2" opacity="0.5"/>
+                <ellipse cx="150" cy="120" rx="88" ry="58" fill="#FAF7F2"/>
+                <path d="M95 130c0-38 25-62 55-62s55 24 55 62c0 18-24 32-55 32s-55-14-55-32Z" fill="#C9863F"/>
+                <path d="M95 130c0-38 25-62 55-62s55 24 55 62" fill="none" stroke="#8C5A26" stroke-width="3" opacity="0.4"/>
+                <circle cx="118" cy="98" r="5" fill="#4C6B45"/>
+                <circle cx="135" cy="86" r="5" fill="#4C6B45"/>
+                <circle cx="155" cy="82" r="5" fill="#4C6B45"/>
+                <circle cx="175" cy="90" r="5" fill="#4C6B45"/>
+                <circle cx="190" cy="105" r="5" fill="#4C6B45"/>
+              </svg>
+            </div>
+            <div class="recipe-body">
+              <h3>Herb-Crusted Roast Chicken</h3>
+              <p class="recipe-desc">A Sunday classic — thyme, rosemary, and garlic under crackling skin, roasted until the kitchen smells like home.</p>
+              <div class="recipe-meta">
+                <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>1 hr 20 min</span>
+                <span class="meta-item difficulty intermediate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M4 6h10M4 18h6"/></svg>Intermediate</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="recipe-card">
+            <div class="recipe-media" style="--card-color-a:#EADFC5; --card-color-b:#CBAE7C;">
+              <span class="badge">Baking</span>
+              <svg viewBox="0 0 300 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of brown butter sage focaccia">
+                <rect x="55" y="70" width="190" height="100" rx="22" fill="#FAF7F2"/>
+                <rect x="65" y="80" width="170" height="80" rx="18" fill="#E7C486"/>
+                <circle cx="100" cy="100" r="6" fill="#B9874A"/>
+                <circle cx="130" cy="118" r="6" fill="#B9874A"/>
+                <circle cx="160" cy="96" r="6" fill="#B9874A"/>
+                <circle cx="190" cy="122" r="6" fill="#B9874A"/>
+                <circle cx="210" cy="98" r="6" fill="#B9874A"/>
+                <circle cx="120" cy="140" r="6" fill="#B9874A"/>
+                <circle cx="175" cy="146" r="6" fill="#B9874A"/>
+                <path d="M95 92c6 8 4 16-2 20" stroke="#5F7A52" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <path d="M180 108c6 8 4 16-2 20" stroke="#5F7A52" stroke-width="3" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="recipe-body">
+              <h3>Brown Butter Sage Focaccia</h3>
+              <p class="recipe-desc">Pillowy, dimpled, and finished with crisped sage leaves in nutty brown butter — better than any bakery loaf.</p>
+              <div class="recipe-meta">
+                <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>2 hr 30 min</span>
+                <span class="meta-item difficulty intermediate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M4 6h10M4 18h6"/></svg>Intermediate</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="newsletter">
+          <div>
+            <h2>Recipes, straight to your inbox.</h2>
+            <p>Join 42,000 home cooks getting one thoughtful recipe and a handful of kitchen notes every Sunday morning.</p>
+          </div>
+          <div>
+            <form class="newsletter-form" id="newsletter-form">
+              <label for="newsletter-email" class="visually-hidden">Email address</label>
+              <input type="email" id="newsletter-email" name="email" placeholder="you@example.com" required />
+              <button type="submit" class="btn btn-light">Subscribe</button>
+            </form>
+            <p class="newsletter-note">No spam, ever. Unsubscribe anytime.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </section>
+
+  <!-- ================= RECIPES ================= -->
+  <section class="page" id="page-recipes">
+
+    <section class="page-header">
+      <div class="container">
+        <span class="section-label text-center" style="justify-content:center;">The Archive</span>
+        <h1>Recipes Worth Repeating</h1>
+        <p class="lede">Filter by category to find tonight's dinner, tomorrow's breakfast, or your next weekend bake.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+
+        <div class="filter-row" id="filter-row" role="group" aria-label="Filter recipes by category">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="breakfast">Breakfast</button>
+          <button class="filter-btn" data-filter="dinner">Dinner</button>
+          <button class="filter-btn" data-filter="baking">Baking</button>
+          <button class="filter-btn" data-filter="plant-based">Plant-Based</button>
+        </div>
+
+        <div class="recipe-grid filterable" id="recipe-grid">
+
+          <article class="recipe-card" data-category="breakfast">
+            <div class="recipe-media" style="--card-color-a:#F3D9A4; --card-color-b:#E3A94F;">
+              <span class="badge">Breakfast</span>
+              <svg viewBox="0 0 300 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a golden turmeric breakfast bowl">
+                <ellipse cx="150" cy="150" rx="105" ry="42" fill="#FAF7F2" opacity="0.55"/>
+                <circle cx="150" cy="118" r="78" fill="#FAF7F2"/>
+                <circle cx="150" cy="118" r="64" fill="#E8B15C"/>
+                <circle cx="120" cy="98" r="16" fill="#C97B3D"/>
+                <circle cx="168" cy="90" r="11" fill="#F2D18B"/>
+                <circle cx="178" cy="128" r="13" fill="#7E9B6E"/>
+                <circle cx="128" cy="140" r="9" fill="#A63D3D"/>
+              </svg>
+            </div>
+            <div class="recipe-body">
+              <h3>Golden Turmeric Breakfast Bowl</h3>
+              <p class="recipe-desc">Creamy coconut oats layered with roasted turmeric squash, toasted seeds, and a drizzle of maple.</p>
+              <div class="recipe-meta">
+                <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>15 min</span>
+                <span class="meta-item difficulty easy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M4 6h10M4 18h6"/></svg>Easy</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="recipe-card" data-category="dinner">
+            <div class="recipe-media" style="--card-color-a:#E4C6A0; --card-color-b:#B9764D;">
+              <span class="badge">Dinner</span>
+              <svg viewBox="0 0 300 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of herb-crusted roast chicken">
+                <ellipse cx="150" cy="160" rx="110" ry="38" fill="#FAF7F2" opacity="0.5"/>
+                <ellipse cx="150" cy="120" rx="88" ry="58" fill="#FAF7F2"/>
+                <path d="M95 130c0-38 25-62 55-62s55 24 55 62c0 18-24 32-55 32s-55-14-55-32Z" fill="#C9863F"/>
+                <circle cx="118" cy="98" r="5" fill="#4C6B45"/>
+                <circle cx="135" cy="86" r="5" fill="#4C6B45"/>
+                <circle cx="155" cy="82" r="5" fill="#4C6B45"/>
+                <circle cx="175" cy="90" r="5" fill="#4C6B45"/>
+                <circle cx="190" cy="105" r="5" fill="#4C6B45"/>
+              </svg>
+            </div>
+            <div class="recipe-body">
+              <h3>Herb-Crusted Roast Chicken</h3>
+              <p class="recipe-desc">Thyme, rosemary, and garlic under crackling skin, roasted until the kitchen smells like home.</p>
+              <div class="recipe-meta">
+                <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>1 hr 20 min</span>
+                <span class="meta-item difficulty intermediate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M4 6h10M4 18h6"/></svg>Intermediate</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="recipe-card" data-category="baking">
+            <div class="recipe-media" style="--card-color-a:#EADFC5; --card-color-b:#CBAE7C;">
+              <span class="badge">Baking</span>
+              <svg viewBox="0 0 300 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of brown butter sage focaccia">
+                <rect x="55" y="70" width="190" height="100" rx="22" fill="#FAF7F2"/>
+                <rect x="65" y="80" width="170" height="80" rx="18" fill="#E7C486"/>
+                <circle cx="100" cy="100" r="6" fill="#B9874A"/>
+                <circle cx="130" cy="118" r="6" fill="#B9874A"/>
+                <circle cx="160" cy="96" r="6" fill="#B9874A"/>
+                <circle cx="190" cy="122" r="6" fill="#B9874A"/>
+                <circle cx="210" cy="98" r="6" fill="#B9874A"/>
+                <path d="M95 92c6 8 4 16-2 20" stroke="#5F7A52" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <path d="M180 108c6 8 4 16-2 20" stroke="#5F7A52" stroke-width="3" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="recipe-body">
+              <h3>Brown Butter Sage Focaccia</h3>
+              <p class="recipe-desc">Pillowy, dimpled, and finished with crisped sage leaves in nutty brown butter.</p>
+              <div class="recipe-meta">
+                <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>2 hr 30 min</span>
+                <span class="meta-item difficulty intermediate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M4 6h10M4 18h6"/></svg>Intermediate</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="recipe-card" data-category="plant-based">
+            <div class="recipe-media" style="--card-color-a:#F0DCA0; --card-color-b:#D98E4A;">
+              <span class="badge">Plant-Based</span>
+              <svg viewBox="0 0 300 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of charred citrus and chickpea salad">
+                <circle cx="150" cy="115" r="80" fill="#FAF7F2"/>
+                <circle cx="150" cy="115" r="66" fill="#EFE3C6"/>
+                <circle cx="122" cy="100" r="22" fill="#EDA13A"/>
+                <path d="M122 82v36M104 100h36M110 88l24 24M134 88l-24 24" stroke="#FAF7F2" stroke-width="2"/>
+                <circle cx="172" cy="112" r="20" fill="#E8862F"/>
+                <path d="M172 96v32M156 112h32M162 102l20 20M182 102l-20 20" stroke="#FAF7F2" stroke-width="2"/>
+                <circle cx="120" cy="145" r="7" fill="#8AA36F"/>
+                <circle cx="140" cy="152" r="7" fill="#8AA36F"/>
+                <circle cx="160" cy="148" r="7" fill="#8AA36F"/>
+                <circle cx="180" cy="140" r="7" fill="#8AA36F"/>
+              </svg>
+            </div>
+            <div class="recipe-body">
+              <h3>Charred Citrus &amp; Chickpea Salad</h3>
+              <p class="recipe-desc">Blistered orange segments, crispy chickpeas, and a bright lemon-tahini dressing over greens.</p>
+              <div class="recipe-meta">
+                <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>20 min</span>
+                <span class="meta-item difficulty easy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M4 6h10M4 18h6"/></svg>Easy</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="recipe-card" data-category="breakfast">
+            <div class="recipe-media" style="--card-color-a:#F1E0B8; --card-color-b:#E0A85E;">
+              <span class="badge">Breakfast</span>
+              <svg viewBox="0 0 300 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of lemon thyme ricotta pancakes">
+                <ellipse cx="150" cy="170" rx="100" ry="16" fill="#FAF7F2" opacity="0.5"/>
+                <ellipse cx="150" cy="150" rx="72" ry="18" fill="#EFC77E"/>
+                <ellipse cx="150" cy="128" rx="66" ry="17" fill="#F2D08D"/>
+                <ellipse cx="150" cy="107" rx="60" ry="16" fill="#F5DA9C"/>
+                <circle cx="150" cy="94" r="16" fill="#EDD16B"/>
+                <path d="M150 84v20M140 94h20" stroke="#FAF7F2" stroke-width="2"/>
+                <circle cx="120" cy="112" r="4" fill="#5F7A52"/>
+                <circle cx="180" cy="118" r="4" fill="#5F7A52"/>
+              </svg>
+            </div>
+            <div class="recipe-body">
+              <h3>Lemon Thyme Ricotta Pancakes</h3>
+              <p class="recipe-desc">Fluffy ricotta pancakes brightened with lemon zest and fresh thyme, stacked high with honey.</p>
+              <div class="recipe-meta">
+                <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>25 min</span>
+                <span class="meta-item difficulty easy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M4 6h10M4 18h6"/></svg>Easy</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="recipe-card" data-category="dinner">
+            <div class="recipe-media" style="--card-color-a:#DCCBA6; --card-color-b:#9C7B4C;">
+              <span class="badge">Dinner</span>
+              <svg viewBox="0 0 300 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of wild mushroom risotto">
+                <circle cx="150" cy="120" r="82" fill="#FAF7F2"/>
+                <circle cx="150" cy="120" r="68" fill="#EDE3C8"/>
+                <ellipse cx="130" cy="105" rx="18" ry="12" fill="#8C6B4A"/>
+                <rect x="126" y="112" width="8" height="16" fill="#D8C7A3"/>
+                <ellipse cx="168" cy="122" rx="20" ry="13" fill="#A6825A"/>
+                <rect x="163" y="130" width="8" height="16" fill="#D8C7A3"/>
+                <ellipse cx="148" cy="145" rx="14" ry="10" fill="#8C6B4A"/>
+                <rect x="145" y="151" width="6" height="12" fill="#D8C7A3"/>
+                <circle cx="115" cy="140" r="3" fill="#5F7A52"/>
+                <circle cx="185" cy="100" r="3" fill="#5F7A52"/>
+              </svg>
+            </div>
+            <div class="recipe-body">
+              <h3>Wild Mushroom Risotto</h3>
+              <p class="recipe-desc">Slow-stirred arborio rice with a trio of wild mushrooms, white wine, and shaved parmesan.</p>
+              <div class="recipe-meta">
+                <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>45 min</span>
+                <span class="meta-item difficulty advanced"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M4 6h10M4 18h6"/></svg>Advanced</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="recipe-card" data-category="baking">
+            <div class="recipe-media" style="--card-color-a:#EFCFA0; --card-color-b:#CE8A4F;">
+              <span class="badge">Baking</span>
+              <svg viewBox="0 0 300 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of spiced pear galette">
+                <circle cx="150" cy="118" r="82" fill="#F0D9A9"/>
+                <circle cx="150" cy="118" r="82" fill="none" stroke="#C99A5C" stroke-width="6" stroke-dasharray="4 6"/>
+                <path d="M120 92c-10 4-16 16-14 28 2 14 14 24 26 22 4-16 2-32-12-50Z" fill="#C97B3D"/>
+                <path d="M150 88c-10 4-16 16-14 28 2 14 14 24 26 22 4-16 2-32-12-50Z" fill="#D48947"/>
+                <path d="M180 92c-10 4-16 16-14 28 2 14 14 24 26 22 4-16 2-32-12-50Z" fill="#C97B3D"/>
+                <path d="M120 92c2-6 6-8 8-6M150 88c2-6 6-8 8-6M180 92c2-6 6-8 8-6" stroke="#7E9B6E" stroke-width="3" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="recipe-body">
+              <h3>Spiced Pear Galette</h3>
+              <p class="recipe-desc">A rustic free-form tart with cinnamon-poached pears on a flaky, buttery crust.</p>
+              <div class="recipe-meta">
+                <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>1 hr 10 min</span>
+                <span class="meta-item difficulty intermediate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M4 6h10M4 18h6"/></svg>Intermediate</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="recipe-card" data-category="plant-based">
+            <div class="recipe-media" style="--card-color-a:#E8D9B0; --card-color-b:#B08F53;">
+              <span class="badge">Plant-Based</span>
+              <svg viewBox="0 0 300 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of smoky roasted cauliflower steaks">
+                <ellipse cx="150" cy="160" rx="100" ry="16" fill="#FAF7F2" opacity="0.5"/>
+                <ellipse cx="150" cy="120" rx="90" ry="55" fill="#FAF7F2"/>
+                <ellipse cx="150" cy="120" rx="72" ry="42" fill="#EDE6D1"/>
+                <circle cx="120" cy="105" r="7" fill="#D8CBA6"/>
+                <circle cx="140" cy="95" r="8" fill="#D8CBA6"/>
+                <circle cx="165" cy="100" r="7" fill="#D8CBA6"/>
+                <circle cx="185" cy="112" r="8" fill="#D8CBA6"/>
+                <circle cx="130" cy="120" r="6" fill="#8C5A26" opacity="0.5"/>
+                <circle cx="170" cy="130" r="6" fill="#8C5A26" opacity="0.5"/>
+                <circle cx="150" cy="140" r="5" fill="#8C5A26" opacity="0.5"/>
+              </svg>
+            </div>
+            <div class="recipe-body">
+              <h3>Smoky Roasted Cauliflower Steaks</h3>
+              <p class="recipe-desc">Thick-cut cauliflower steaks rubbed with smoked paprika and roasted until deeply caramelized.</p>
+              <div class="recipe-meta">
+                <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>35 min</span>
+                <span class="meta-item difficulty easy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M4 6h10M4 18h6"/></svg>Easy</span>
+              </div>
+            </div>
+          </article>
+
+          <p class="no-results" id="no-results">No recipes found in this category yet — check back soon.</p>
+
+        </div>
+      </div>
+    </section>
+
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="page" id="page-about">
+
+    <section class="page-header">
+      <div class="container">
+        <span class="section-label text-center" style="justify-content:center;">Our Story</span>
+        <h1>A Kitchen Built on Patience, Not Perfection</h1>
+        <p class="lede">Zest &amp; Thyme started at one small stove, with one simple belief: good food shouldn't require a culinary degree to make — just a little guidance and a lot of heart.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container split">
+        <div class="split-text">
+          <span class="section-label">How It Started</span>
+          <h2>From a Cramped Apartment Kitchen to Your Dinner Table</h2>
+          <p>I'm Maren, and Zest &amp; Thyme began in a tiny rented kitchen with a two-burner stove and a stack of cookbooks I could barely understand. Every recipe seemed to assume I already knew what "fold gently" or "reduce by half" actually meant — so I spent years quietly translating restaurant technique into something a beginner could hold onto.</p>
+          <p>What started as handwritten notes taped inside my cabinet door slowly became this site: a place where every recipe is tested by someone who has actually burned the garlic, forgotten the salt, and lived to cook another day. My mission has never been to impress you. It's to hand you a recipe that works the first time, explained the way a patient friend would explain it — clearly, warmly, and without a hint of judgment.</p>
+          <p>Today, Zest &amp; Thyme is written and tested by a small team of home cooks who believe the dinner table is where the best conversations happen. We still write every recipe the same way I wrote my first one: for someone standing in their kitchen, a little unsure, and hoping tonight's meal turns out well.</p>
+          <p class="signature">— Maren, Founder &amp; Head Recipe Developer</p>
+        </div>
+
+        <div class="split-image">
+          <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Editorial illustration of a home cook at a wooden kitchen counter surrounded by fresh herbs and produce">
+            <rect width="400" height="500" fill="url(#bgGrad)"/>
+            <defs>
+              <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#E9D3B4"/>
+                <stop offset="0.5" stop-color="#D9A679"/>
+                <stop offset="1" stop-color="#B9764D"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="360" width="400" height="140" fill="#8C5A26" opacity="0.35"/>
+            <ellipse cx="200" cy="365" rx="190" ry="18" fill="#6B4A29" opacity="0.4"/>
+            <circle cx="120" cy="200" r="70" fill="#FAF7F2" opacity="0.85"/>
+            <path d="M120 150c-22 0-38 20-38 46 0 22 16 40 38 48 22-8 38-26 38-48 0-26-16-46-38-46Z" fill="#7E9B6E"/>
+            <circle cx="270" cy="230" r="52" fill="#FAF7F2" opacity="0.8"/>
+            <circle cx="270" cy="230" r="38" fill="#C97B3D"/>
+            <path d="M60 340c8-30 20-40 40-40M340 340c-8-30-20-40-40-40" stroke="#FAF7F2" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+            <circle cx="200" cy="120" r="30" fill="#FAF7F2" opacity="0.6"/>
+            <path d="M186 120c0-10 6-18 14-18s14 8 14 18-6 20-14 24c-8-4-14-14-14-24Z" fill="#4C6B45"/>
+          </svg>
+          <span class="frame-tag">In the Zest &amp; Thyme kitchen</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="section-heading text-center" style="margin-inline:auto; align-items:center;">
+          <span class="section-label">What We Stand For</span>
+          <h2>Our Core Values</h2>
+          <p class="lede">Three ideas guide every recipe we publish, every photo we shoot, and every note we write in the margins.</p>
+        </div>
+
+        <div class="values-grid">
+          <div class="value-card">
+            <div class="value-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c-3 3-5 6-5 9a5 5 0 0 0 10 0c0-3-2-6-5-9Z"/><path d="M9 15c0 2 1.5 4 3 4s3-2 3-4"/></svg>
+            </div>
+            <h3>Quality Ingredients</h3>
+            <p>We build every recipe around what's in season and what's actually worth buying — never a novelty ingredient you'll use once and forget.</p>
+          </div>
+
+          <div class="value-card">
+            <div class="value-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 14.2c2.6.3 4.5 2.4 4.5 5.3"/></svg>
+            </div>
+            <h3>Community</h3>
+            <p>Every recipe carries reader notes, substitutions, and photos from the thousands of home cooks who've made it their own before you.</p>
+          </div>
+
+          <div class="value-card">
+            <div class="value-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M4 6h16M4 18h10"/></svg>
+            </div>
+            <h3>Simplicity</h3>
+            <p>If a step doesn't change the outcome, we cut it. Clear instructions, honest timing, and no equipment you don't already own.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="page" id="page-contact">
+
+    <section class="page-header">
+      <div class="container">
+        <span class="section-label text-center" style="justify-content:center;">Say Hello</span>
+        <h1>Let's Talk Food</h1>
+        <p class="lede">Recipe question, collaboration idea, or just want to say a dish turned out great? We'd love to hear from you.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container contact-layout">
+
+        <div class="contact-info">
+          <div class="contact-info-card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></div>
+            <div><h4>Email</h4><p>hello@zestandthyme.com</p></div>
+          </div>
+
+          <div class="contact-info-card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 3a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.2-1.3a2 2 0 0 1 2.1-.5c1 .3 2 .5 3 .7a2 2 0 0 1 1.7 2Z"/></svg></div>
+            <div><h4>Phone</h4><p>(415) 555-0148</p></div>
+          </div>
+
+          <div class="contact-info-card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+            <div><h4>Studio</h4><p>128 Orchard Lane, Portland, OR</p></div>
+          </div>
+
+          <div class="contact-info-card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+            <div><h4>Response Time</h4><p>We typically reply within 2 business days.</p></div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <form id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Your full name" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="What's this about?" required />
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Tell us what's on your mind..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Send Message</button>
+
+            <div class="form-status" id="form-status" role="status" aria-live="polite">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+              <span id="form-status-text"></span>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <button class="logo" data-page="home" type="button">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M16 3C10 3 6 8 6 14c0 7 5 12 10 15 5-3 10-8 10-15 0-6-4-11-10-11Z" fill="#FAF7F2"/>
+            <path d="M16 8c-2.5 0-4.5 2.3-4.5 6 0 3.4 2 6.4 4.5 8 2.5-1.6 4.5-4.6 4.5-8 0-3.7-2-6-4.5-6Z" fill="#D37556"/>
+          </svg>
+          Zest &amp; Thyme
+        </button>
+        <p>A kitchen journal devoted to recipes that are honest to make and even better to eat.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Zest & Thyme on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#FAF7F2" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" aria-label="Zest & Thyme on Pinterest"><svg viewBox="0 0 24 24" fill="none" stroke="#FAF7F2" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 17c1-3 1.5-6 2-9M12 12c2 0 3.5-1.2 3.5-3.2S14 6 12 6c-2.5 0-4 1.6-4 3.6 0 1 .4 1.8 1 2.2"/></svg></a>
+          <a href="#" aria-label="Zest & Thyme on YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="#FAF7F2" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M11 10l4 2-4 2v-4Z" fill="#FAF7F2"/></svg></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#home" data-page="home">Home</a></li>
+          <li><a href="#recipes" data-page="recipes">Recipes</a></li>
+          <li><a href="#about" data-page="about">About</a></li>
+          <li><a href="#contact" data-page="contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#recipes" data-page="recipes">Breakfast</a></li>
+          <li><a href="#recipes" data-page="recipes">Dinner</a></li>
+          <li><a href="#recipes" data-page="recipes">Baking</a></li>
+          <li><a href="#recipes" data-page="recipes">Plant-Based</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Studio</h4>
+        <ul>
+          <li><a href="#contact" data-page="contact">Get in Touch</a></li>
+          <li><a href="#about" data-page="about">Our Mission</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> Zest &amp; Thyme. All rights reserved.</span>
+      <span>Made with care, one recipe at a time.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  /* ---------- Footer Year ---------- */
+  var yearEl = document.getElementById("year");
+  if (yearEl) { yearEl.textContent = new Date().getFullYear(); }
+
+  /* ---------- Single-File Page Router ---------- */
+  var pages = document.querySelectorAll(".page");
+  var navAnchors = document.querySelectorAll("a[data-page]");
+  var logoButtons = document.querySelectorAll("button.logo[data-page]");
+
+  function showPage(pageId) {
+    var validIds = ["home", "recipes", "about", "contact"];
+    if (validIds.indexOf(pageId) === -1) { pageId = "home"; }
+
+    pages.forEach(function (page) {
+      page.classList.toggle("active", page.id === "page-" + pageId);
+    });
+
+    navAnchors.forEach(function (a) {
+      a.classList.toggle("active", a.getAttribute("data-page") === pageId);
+    });
+
+    window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+  }
+
+  function currentHashPage() {
+    var hash = window.location.hash.replace("#", "");
+    return hash || "home";
+  }
+
+  // Initial render
+  showPage(currentHashPage());
+
+  // Respond to back/forward navigation and direct hash changes
+  window.addEventListener("hashchange", function () {
+    showPage(currentHashPage());
+  });
+
+  // Logo buttons (no href, so handle click directly)
+  logoButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      window.location.hash = "home";
+    });
+  });
+
+  /* ---------- Mobile Nav Toggle ---------- */
+  var navToggle = document.getElementById("nav-toggle");
+  var navLinks = document.getElementById("nav-links");
+
+  if (navToggle && navLinks) {
+    navToggle.addEventListener("click", function () {
+      var isOpen = navLinks.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      document.body.style.overflow = isOpen ? "hidden" : "";
+    });
+
+    var linkEls = navLinks.querySelectorAll("a");
+    linkEls.forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+      });
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && navLinks.classList.contains("open")) {
+        navLinks.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+      }
+    });
+  }
+
+  /* ---------- Recipe Category Filter ---------- */
+  var filterRow = document.getElementById("filter-row");
+  var recipeGrid = document.getElementById("recipe-grid");
+
+  if (filterRow && recipeGrid) {
+    var filterButtons = filterRow.querySelectorAll(".filter-btn");
+    var recipeCards = recipeGrid.querySelectorAll(".recipe-card");
+    var noResults = document.getElementById("no-results");
+
+    filterButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        var selectedFilter = button.getAttribute("data-filter");
+
+        filterButtons.forEach(function (btn) { btn.classList.remove("active"); });
+        button.classList.add("active");
+
+        var visibleCount = 0;
+
+        recipeCards.forEach(function (card) {
+          var category = card.getAttribute("data-category");
+          var matches = selectedFilter === "all" || category === selectedFilter;
+
+          if (matches) {
+            visibleCount++;
+            if (card.style.display === "none") { card.style.display = "flex"; }
+            card.classList.remove("hide");
+            card.classList.add("show");
+          } else {
+            card.classList.remove("show");
+            card.classList.add("hide");
+            window.setTimeout(function () {
+              if (card.classList.contains("hide")) { card.style.display = "none"; }
+            }, 380);
+          }
+        });
+
+        if (noResults) { noResults.classList.toggle("visible", visibleCount === 0); }
+      });
+    });
+  }
+
+  /* ---------- Newsletter Form ---------- */
+  var newsletterForm = document.getElementById("newsletter-form");
+
+  if (newsletterForm) {
+    newsletterForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var emailField = document.getElementById("newsletter-email");
+      var email = emailField ? emailField.value.trim() : "";
+
+      if (email) {
+        alert("Thanks for subscribing! A confirmation email is on its way to " + email + ".");
+        newsletterForm.reset();
+      }
+    });
+  }
+
+  /* ---------- Contact Form ---------- */
+  var contactForm = document.getElementById("contact-form");
+
+  if (contactForm) {
+    var formStatus = document.getElementById("form-status");
+    var formStatusText = document.getElementById("form-status-text");
+
+    contactForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      var nameField = document.getElementById("name");
+      var name = nameField ? nameField.value.trim() : "";
+
+      var successMessage = name
+        ? "Thanks, " + name + "! Your message has been sent — we'll get back to you within 2 business days."
+        : "Thanks! Your message has been sent — we'll get back to you within 2 business days.";
+
+      alert(successMessage);
+
+      if (formStatus && formStatusText) {
+        formStatusText.textContent = successMessage;
+        formStatus.classList.add("visible");
+      }
+
+      contactForm.reset();
+    });
+  }
+
+});
+</script>
+</body>
+</html>
